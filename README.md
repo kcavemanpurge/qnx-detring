@@ -72,6 +72,12 @@ make check
 It verifies that the low-level implementation contains the required QNX APIs and build
 evidence.
 
+On Windows with QEMU 11.1 or newer:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\verify-host.ps1
+```
+
 ## Repository files
 
 - `src/detring.h` - packet, statistics, and devctl contracts
