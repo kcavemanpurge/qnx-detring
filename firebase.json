@@ -1,0 +1,13 @@
+{
+  "hosting": [
+    {
+      "target": "qnx-detring",
+      "public": "web",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ]
+    }
+  ]
+}

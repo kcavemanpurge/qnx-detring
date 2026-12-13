@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "fantasy-edge-2hlqj"
+  },
+  "targets": {
+    "fantasy-edge-2hlqj": {
+      "hosting": {
+        "qnx-detring": [
+          "qnx-detring"
+        ]
+      }
+    }
+  }
+}

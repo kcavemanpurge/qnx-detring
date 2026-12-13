@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090d13" />
+    <title>Detring | QNX 8.0 Real-Time Workbench</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Detring home">
+        <span class="brand-mark">DT</span>
+        <span>Detring</span>
+      </a>
+      <span class="build-state"><i></i> QNX 8.0 WORKBENCH</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Low-Level Software / QNX SDP 8.0</p>
+          <h1 id="title">Deterministic<br />watchdog system.</h1>
+          <p class="lead">A bounded ring-buffer resource manager for deadline supervision, real-time IPC, and fail-safe detection.</p>
+          <div class="hero-actions">
+            <button id="load-report" type="button">Load benchmark JSON</button>
+            <a href="https://github.com/kcavemanpurge/qnx-detring" target="_blank" rel="noreferrer">View source</a>
+          </div>
+          <input id="report-file" type="file" accept=".json,application/json" hidden />
+        </div>
+
+        <aside class="system-panel" aria-label="System architecture">
+          <div class="panel-head"><span>SYSTEM / DETRING</span><span>64 SLOTS</span></div>
+          <div class="system-flow">
+            <div class="node"><span>01</span><strong>CLIENT</strong><small>/dev/detring</small></div>
+            <div class="flow-line"></div>
+            <div class="node"><span>02</span><strong>RING</strong><small>128-byte frames</small></div>
+            <div class="flow-line"></div>
+            <div class="node danger"><span>03</span><strong>WATCHDOG</strong><small>25 ms pulse</small></div>
+          </div>
+          <div class="panel-foot"><span>FAIL-SAFE</span><strong id="fail-safe-state">NOT MEASURED</strong></div>
+        </aside>
+      </section>
+
+      <section class="metrics" aria-label="Measured system metrics">
+        <article>
+          <span>Average RTT</span>
+          <strong id="avg-rtt">—</strong>
+          <small>Measured on target</small>
+        </article>
+        <article>
+          <span>Worst-case RTT</span>
+          <strong id="max-rtt">—</strong>
+          <small>Measured on target</small>
+        </article>
+        <article>
+          <span>Watchdog trips</span>
+          <strong id="watchdog-trips">—</strong>
+          <small>Fail-safe events</small>
+        </article>
+        <article>
+          <span>Source checks</span>
+          <strong id="source-checks">7 / 7</strong>
+          <small>Static validation</small>
+        </article>
+      </section>
+
+      <section class="workspace" aria-label="Detring operations workspace">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Target operation</p>
+          <h2>Watch the deadline.</h2>
+        </div>
+
+        <div class="terminal-grid">
+          <article class="terminal">
+            <div class="terminal-head"><span>RESOURCE MANAGER</span><span>QNX TARGET</span></div>
+            <pre id="manager-output">[DETRING] Waiting for QNX target...
+[DETRING] /dev/detring not connected
+[DETRING] Run the resource manager to begin.</pre>
+          </article>
+          <article class="terminal">
+            <div class="terminal-head"><span>BENCHMARK</span><span id="run-state">NO DATA</span></div>
+            <pre id="benchmark-output">Load the JSON output from detring_bench
+or a future benchmark endpoint.
+
+No latency values are invented or simulated.</pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace evidence" aria-label="Source evidence">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Source evidence</p>
+          <h2>Prove the primitive.</h2>
+        </div>
+        <div class="evidence-grid">
+          <article><span>1</span><h3>Resource manager</h3><code>resmgr_attach</code><p>Publishes `/dev/detring` in the QNX pathname space.</p></article>
+          <article><span>2</span><h3>Pulse watchdog</h3><code>SIGEV_PULSE_INIT</code><p>Arms a 25 ms fail-safe pulse deadline.</p></article>
+          <article><span>3</span><h3>Deterministic timing</h3><code>ClockCycles</code><p>Measures target IPC latency without invented values.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>Detring</strong>
+      <span>QNX SDP 8.0 / Low-Level Software</span>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
