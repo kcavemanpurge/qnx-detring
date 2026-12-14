@@ -12,6 +12,9 @@ reportFile.addEventListener("change", async () => {
   try {
     const report = JSON.parse(await file.text());
     const benchmark = report.benchmark ?? report;
+    if (report.status === "example-not-measured") {
+      throw new Error("This is a template, not measured benchmark evidence.");
+    }
     const avg = benchmark.averageRttUs ?? benchmark.avgRttUs;
     const max = benchmark.worstCaseRttUs ?? benchmark.maxRttUs;
     const trips = benchmark.watchdogTrips ?? benchmark.watchdog_trips;

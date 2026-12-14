@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Detring benchmark evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "qnxVersion",
+    "target",
+    "toolchain",
+    "iterations",
+    "averageRttUs",
+    "worstCaseRttUs",
+    "writes",
+    "reads",
+    "overruns",
+    "watchdogTrips"
+  ],
+  "properties": {
+    "qnxVersion": { "const": "8.0" },
+    "target": { "type": "string", "minLength": 1 },
+    "toolchain": { "type": "string", "minLength": 1 },
+    "iterations": { "type": "integer", "minimum": 1 },
+    "averageRttUs": { "type": "number", "minimum": 0 },
+    "worstCaseRttUs": { "type": "number", "minimum": 0 },
+    "writes": { "type": "integer", "minimum": 0 },
+    "reads": { "type": "integer", "minimum": 0 },
+    "overruns": { "type": "integer", "minimum": 0 },
+    "watchdogTrips": { "type": "integer", "minimum": 0 }
+  }
+}

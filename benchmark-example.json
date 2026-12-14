@@ -1,0 +1,13 @@
+{
+  "qnxVersion": "8.0",
+  "target": "QNX 8.0 QEMU",
+  "toolchain": "gcc_ntox86_64",
+  "iterations": 500,
+  "averageRttUs": 0,
+  "worstCaseRttUs": 0,
+  "writes": 0,
+  "reads": 0,
+  "overruns": 0,
+  "watchdogTrips": 0,
+  "status": "example-not-measured"
+}

@@ -61,6 +61,16 @@ fail-safe state are printed to the resource-manager terminal.
 Exact timing depends on the QEMU or physical target. Submit measured output rather than
 fabricating values.
 
+For machine-readable evidence:
+
+```bash
+/tmp/detring_bench --json "QNX 8.0 QEMU" gcc_ntox86_64
+```
+
+The benchmark writes one JSON object containing target, toolchain, iteration count,
+average/worst-case RTT, ring counts, and watchdog trip count. The frontend rejects
+template data and partial reports without changing the displayed metrics.
+
 ## Host-side validation
 
 The repository includes a dependency-free source validator:
