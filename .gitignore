@@ -2,3 +2,4 @@ build/
 detring_resmgr
 detring_bench
 *.o
+.firebase/
